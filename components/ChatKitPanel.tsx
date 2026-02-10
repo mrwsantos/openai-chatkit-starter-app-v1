@@ -58,7 +58,7 @@ export function ChatKitPanel({
   >(() =>
     isBrowser && window.customElements?.get("openai-chatkit")
       ? "ready"
-      : "pending"
+      : "pending",
   );
   const [widgetInstanceKey, setWidgetInstanceKey] = useState(0);
 
@@ -101,7 +101,7 @@ export function ChatKitPanel({
     window.addEventListener("chatkit-script-loaded", handleLoaded);
     window.addEventListener(
       "chatkit-script-error",
-      handleError as EventListener
+      handleError as EventListener,
     );
 
     if (window.customElements?.get("openai-chatkit")) {
@@ -113,7 +113,7 @@ export function ChatKitPanel({
             new CustomEvent("chatkit-script-error", {
               detail:
                 "ChatKit web component is unavailable. Verify that the script URL is reachable.",
-            })
+            }),
           );
         }
       }, 5000);
@@ -123,7 +123,7 @@ export function ChatKitPanel({
       window.removeEventListener("chatkit-script-loaded", handleLoaded);
       window.removeEventListener(
         "chatkit-script-error",
-        handleError as EventListener
+        handleError as EventListener,
       );
       if (timeoutId) {
         window.clearTimeout(timeoutId);
@@ -132,7 +132,7 @@ export function ChatKitPanel({
   }, [scriptStatus, setErrorState]);
 
   const isWorkflowConfigured = Boolean(
-    WORKFLOW_ID && !WORKFLOW_ID.startsWith("wf_replace")
+    WORKFLOW_ID && !WORKFLOW_ID.startsWith("wf_replace"),
   );
 
   useEffect(() => {
@@ -149,7 +149,7 @@ export function ChatKitPanel({
     processedFacts.current.clear();
     if (isBrowser) {
       setScriptStatus(
-        window.customElements?.get("openai-chatkit") ? "ready" : "pending"
+        window.customElements?.get("openai-chatkit") ? "ready" : "pending",
       );
     }
     setIsInitializingSession(true);
@@ -218,7 +218,7 @@ export function ChatKitPanel({
           } catch (parseError) {
             console.error(
               "Failed to parse create-session response",
-              parseError
+              parseError,
             );
           }
         }
@@ -258,14 +258,39 @@ export function ChatKitPanel({
         }
       }
     },
-    [isWorkflowConfigured, setErrorState]
+    [isWorkflowConfigured, setErrorState],
   );
 
   const chatkit = useChatKit({
     api: { getClientSecret },
     theme: {
-      colorScheme: theme,
-      ...getThemeConfig(theme),
+      colorScheme: "light",
+      radius: "pill",
+      density: "normal",
+      color: {
+        grayscale: {
+          hue: 252,
+          tint: 8,
+          shade: -1,
+        },
+        accent: {
+          primary: "#7D2ED2",
+          level: 1,
+        },
+      },
+      typography: {
+        baseSize: 16,
+        fontFamily: "Lora, serif",
+        fontSources: [
+          {
+            family: "Lora",
+            src: "https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2",
+            weight: 400,
+            style: "normal",
+            display: "swap",
+          },
+        ],
+      },
     },
     startScreen: {
       greeting: GREETING,
@@ -370,7 +395,7 @@ export function ChatKitPanel({
 
 function extractErrorDetail(
   payload: Record<string, unknown> | undefined,
-  fallback: string
+  fallback: string,
 ): string {
   if (!payload) {
     return fallback;
