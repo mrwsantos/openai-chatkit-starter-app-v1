@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChatKit, useChatKit } from "@openai/chatkit-react";
-import type { ChatKitOptions } from "@openai/chatkit";
 import {
   STARTER_PROMPTS,
   PLACEHOLDER_INPUT,
@@ -344,77 +343,9 @@ export function ChatKitPanel({
     });
   }
 
-  const options: ChatKitOptions = {
-  api: {
-    // TODO: configure your ChatKit API integration (URL, auth, uploads).
-  },
-  theme: {
-    colorScheme: 'light',
-    radius: 'pill',
-    density: 'normal',
-    color: {
-      grayscale: {
-        hue: 252,
-        tint: 8,
-        shade: -1
-      },
-      accent: {
-        primary: '#7D2ED2',
-        level: 1
-      }
-    },
-    typography: {
-      baseSize: 16,
-      fontFamily: 'Lora, serif',
-      fontSources: [
-        {
-          family: 'Lora',
-          src: 'https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2',
-          weight: 400,
-          style: 'normal',
-          display: 'swap'
-        }
-      // ...and 7 more font sources
-      ]
-    }
-  },
-  composer: {
-    attachments: {
-      enabled: true,
-      maxCount: 5,
-      maxSize: 10485760
-    },
-    tools: [
-      {
-        id: 'search_docs',
-        label: 'Search docs',
-        shortLabel: 'Docs',
-        placeholderOverride: 'Search documentation',
-        icon: 'book-open',
-        pinned: false
-      }
-      // ...and 1 more tool
-    ],
-  },
-  startScreen: {
-    greeting: '',
-    prompts: [
-      {
-        icon: 'circle-question',
-        label: 'What is ChatKit?',
-        prompt: 'What is ChatKit?'
-      }
-      // ...and 4 more prompts
-    ],
-  },
-  // Optional fields not shown: locale, initialThread, threadItemActions, header, onClientTool, entities, widgets
-};
-
   return (
     <div className="relative pb-8 flex h-[90vh] w-full rounded-2xl flex-col overflow-hidden bg-white shadow-sm transition-colors dark:bg-slate-900">
       <ChatKit
-        options={options}
-
         key={widgetInstanceKey}
         control={chatkit.control}
         className={
